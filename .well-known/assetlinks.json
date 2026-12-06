@@ -4,7 +4,7 @@
     "namespace": "android_app",
     "package_name": "com.dailygametree.joinly",
     "sha256_cert_fingerprints": [
-      "PASTE_THE_APP_SIGNING_KEY_SHA256_FROM_PLAY_CONSOLE_HERE",
+      "3D:87:7B:DB:F2:2F:FC:51:DF:08:6B:02:25:F2:21:CE:69:F8:B5:FE:38:49:06:83:4A:DF:7A:D2:31:EC:8D:67",
       "F9:82:88:70:89:F6:78:37:E8:BD:97:23:ED:7A:42:F5:AD:BE:E2:25:5A:F8:B4:F3:3A:71:AC:97:1B:CC:35:49"
     ]
   }
