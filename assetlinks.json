@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.dailygametree.joinly",
+    "sha256_cert_fingerprints": [
+      "PASTE_THE_APP_SIGNING_KEY_SHA256_FROM_PLAY_CONSOLE_HERE",
+      "F9:82:88:70:89:F6:78:37:E8:BD:97:23:ED:7A:42:F5:AD:BE:E2:25:5A:F8:B4:F3:3A:71:AC:97:1B:CC:35:49"
+    ]
+  }
+}]
