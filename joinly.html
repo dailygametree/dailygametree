@@ -21,15 +21,24 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:800;font-size:54px;le
 h1 span:nth-child(1){color:#E5473A}h1 span:nth-child(2){color:#3B7BE8}h1 span:nth-child(3){color:#E8B425}h1 span:nth-child(4){color:#46A758}h1 span:nth-child(5){color:#F08A24}h1 span:nth-child(6){color:var(--text)}
 .tag{font-size:19px;font-weight:700;margin-top:10px}
 .sub{color:var(--dim);font-size:15px;margin-top:4px}
-.board{width:230px;height:230px;margin:24px auto 6px;display:block;background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(40,40,20,.12);padding:10px}
+.board{width:230px;height:230px;margin:26px auto 6px;display:block;background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(40,40,20,.12);padding:10px}
 .board path{fill:none;stroke-width:.36;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 9s ease-in-out infinite}
 
-.play{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:22px;padding:16px 18px;border-radius:16px;background:#1F2A1F;color:#fff;text-decoration:none;font-weight:700;font-size:18px;box-shadow:0 6px 0 #0d130d}
-.play:active{transform:translateY(3px);box-shadow:0 3px 0 #0d130d}
-.play svg{width:28px;height:28px;flex:0 0 auto}
-.play small{display:block;font-size:12px;font-weight:600;opacity:.75;text-align:left}
-.play b{display:block;text-align:left;font-size:19px}
-.free{font-size:13px;color:var(--dim);margin-top:10px}
+.cta{position:relative;margin:22px auto 0;padding:22px 0 16px;border-radius:24px;background:linear-gradient(135deg,#FFF3C4,#FFE1D6 50%,#DCEBFF);box-shadow:0 10px 30px rgba(60,50,20,.12)}
+.cta p{font-size:15px;font-weight:700;margin-bottom:14px}
+.badge{display:inline-block;animation:nudge 3.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.badge img{display:block;width:250px;height:auto}
+.badge:active{transform:scale(.96)}
+@keyframes nudge{0%,70%,100%{transform:translateY(0)}76%{transform:translateY(-7px)}82%{transform:translateY(0)}88%{transform:translateY(-3px)}94%{transform:translateY(0)}}
+.free{font-size:13px;color:var(--dim);margin-top:12px}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 -6px 20px rgba(40,40,20,.12);transform:translateY(110%);transition:transform .3s ease}
+.sticky.on{transform:none}
+.sticky img.i{width:40px;height:40px;border-radius:10px}
+.sticky div{flex:1;text-align:left;font-size:13px;color:var(--dim)}
+.sticky b{display:block;font-size:15px;color:var(--text)}
+.sticky a img{display:block;height:44px;width:auto}
+.tm{margin-top:8px;font-size:11px;opacity:.8}
+body{padding-bottom:90px}
 ul{list-style:none;padding:0;margin:26px 0 0;text-align:left;display:grid;gap:10px}
 li{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:15px}
 li i{font-style:normal;font-size:22px;width:28px;text-align:center}
@@ -47,13 +56,13 @@ footer a{color:var(--dim)}
   <p class="tag">Connect the colours. Fill every square.</p>
   <p class="sub">A calm, satisfying puzzle game.</p>
 
-  <svg class="board" id="board" viewBox="0 0 6 6" aria-hidden="true"></svg>
+  <div class="cta">
+    <p>Free on Android · no sign-up</p>
+    <a class="badge play" id="play" href="https://play.google.com/store/apps/details?id=com.dailygametree.joinly"><img src="get-it-on-google-play.png" alt="Get it on Google Play" width="250" height="74"></a>
+    <p class="free" id="ios" hidden>Joinly is on Android for now.<br>Open this page on an Android phone to download it.</p>
+  </div>
 
-  <a class="play" id="play" href="https://play.google.com/store/apps/details?id=com.dailygametree.joinly">
-    <svg viewBox="0 0 24 24"><path d="M4 2.6v18.8c0 .5.5.8.9.6l16.4-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z" fill="#fff"/></svg>
-    <span><small>GET IT ON</small><b>Google Play</b></span>
-  </a>
-  <p class="free">Free to play · Android</p>
+  <svg class="board" id="board" viewBox="0 0 6 6" aria-hidden="true"></svg>
 
   <ul>
     <li><i>🧩</i><div><b>175 hand-made levels</b><span>Easy to Super Hard, in all kinds of shapes</span></div></li>
@@ -61,22 +70,26 @@ footer a{color:var(--dim)}
     <li><i>🛠️</i><div><b>Build your own levels</b><span>Send them to friends and see who's fastest</span></div></li>
     <li><i>🎨</i><div><b>Make it yours</b><span>Unlock new colours, dots and lines</span></div></li>
   </ul>
-  <p class="ios" id="ios" hidden>Joinly is on Android for now. Open this page on an Android phone to download it.</p>
 
-  <footer><a href="joinly-privacy.html">Privacy policy</a> · © Daily Game Tree</footer>
+  <footer><a href="joinly-privacy.html">Privacy policy</a> · © Daily Game Tree
+    <p class="tm">Google Play and the Google Play logo are trademarks of Google LLC.</p></footer>
 </main>
+<div class="sticky" id="sticky"><img class="i" src="joinly-icon.png" alt=""><div><b>Joinly</b>Free puzzle game</div><a class="play" href="https://play.google.com/store/apps/details?id=com.dailygametree.joinly"><img src="get-it-on-google-play.png" alt="Get it on Google Play"></a></div>
 <script>
 (function () {
   var PKG = 'com.dailygametree.joinly';
   var web = 'https://play.google.com/store/apps/details?id=' + PKG + '&referrer=utm_source%3Dwebsite';
-  var ua = navigator.userAgent, a = document.getElementById('play');
-  if (/Android/i.test(ua)) {
-    // Opens the Play Store app directly, even inside Instagram/Facebook/TikTok's own browsers
-    a.href = 'intent://details?id=' + PKG + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
-  } else {
-    a.href = web;
-    if (/iPhone|iPad|iPod/i.test(ua)) document.getElementById('ios').hidden = false;
-  }
+  var ua = navigator.userAgent, links = document.querySelectorAll('a.play');
+  var android = /Android/i.test(ua);
+  // On Android this opens the Play Store app directly, even inside Instagram/Facebook/TikTok's own browsers
+  var href = android ? 'intent://details?id=' + PKG + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end' : web;
+  for (var i = 0; i < links.length; i++) links[i].href = href;
+  if (/iPhone|iPad|iPod/i.test(ua)) document.getElementById('ios').hidden = false;
+  // Android: try to go straight to the store once. If the browser blocks it, the page is here to tap.
+  if (android) { try { if (!sessionStorage.getItem('joinlyTried')) { sessionStorage.setItem('joinlyTried', '1'); setTimeout(function () { location.href = href; }, 250); } } catch (e) {} }
+  // keep a store button on screen once the big one scrolls away
+  var main = document.getElementById('play'), bar = document.getElementById('sticky');
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { bar.classList.toggle('on', !es[0].isIntersecting); }).observe(main);
   // a little board that solves itself
   var C = ['#E5473A', '#3B7BE8', '#46A758', '#E8B425', '#8E4FC7'];
   var P = [[0, 6, 12, 18, 24, 30, 31, 32], [1, 2, 3, 9, 8, 7, 13, 14, 15], [4, 5, 11, 10, 16, 17, 23], [19, 20, 21, 22, 28, 29], [25, 26, 27, 33, 34, 35]];
