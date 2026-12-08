@@ -35,13 +35,27 @@ p{color:var(--dim);font-size:15px;line-height:1.45}
     <a class="btn outline" id="get" href="#">Get Joinly free on Google Play</a>
     <div class="code">Already have Joinly and the button doesn't open it? Go to <b>Workshop</b>, tap <b>Paste a friend's code</b> and paste this:<code id="codeTxt"></code><button class="btn outline" id="copy" style="padding:9px;font-size:14px;margin-top:4px">Copy code</button></div>
   </div>
+  <div class="bad" id="thx"><h1>Your friend solved your puzzle! 🎉</h1><p id="thxSub">Open Joinly to collect your 5 coins.</p>
+    <a class="btn primary" id="thxOpen" href="#">Collect my coins</a></div>
   <div class="bad" id="bad"><h1>Hmm, this link looks broken</h1><p>Ask your friend to send it again.</p><a class="btn primary" id="get2" href="#">Get Joinly on Google Play</a></div>
 </div>
 <script>
 (function () {
   var PKG = 'com.dailygametree.joinly';
   var PALETTE = ['#E5473A','#F08A24','#E4B400','#3FA34D','#2F6FE4','#8E4FC7','#8A5A34','#33383A','#1FB5C9','#E86AA8','#A3C73A','#2A3A8C','#8E2440'];
-  var m = /(JN-[A-Za-z0-9_-]{6,})/.exec(decodeURIComponent(location.search + location.hash));
+  var q = decodeURIComponent(location.search + location.hash);
+  var android = /Android/i.test(navigator.userAgent);
+  var t = /(JT-[A-Za-z0-9_-]{10,})/.exec(q);
+  if (t) { // "I solved your level" link: open Joinly to hand over the coins
+    document.getElementById('ok').style.display = 'none'; document.getElementById('thx').style.display = 'block';
+    try { var b = atob(t[1].slice(3).replace(/-/g, '+').replace(/_/g, '/')), s = (b.charCodeAt(9) << 8) | b.charCodeAt(10);
+      document.getElementById('thxSub').textContent = 'They did it in ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + '. Open Joinly to collect your 5 coins.'; } catch (e) {}
+    var ti = 'intent://level?t=' + t[1] + '#Intent;scheme=joinly;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=' + PKG) + ';end';
+    document.getElementById('thxOpen').href = android ? ti : 'https://play.google.com/store/apps/details?id=' + PKG;
+    if (android && !sessionStorage.getItem('tried' + t[1])) { sessionStorage.setItem('tried' + t[1], '1'); location.href = ti; }
+    return;
+  }
+  var m = /(JN-[A-Za-z0-9_-]{6,})/.exec(q);
   var code = m ? m[1] : null;
   var play = 'https://play.google.com/store/apps/details?id=' + PKG + (code ? '&referrer=' + encodeURIComponent('jn=' + code) : '');
   document.getElementById('get').href = play; document.getElementById('get2').href = play;
@@ -67,7 +81,6 @@ p{color:var(--dim);font-size:15px;line-height:1.45}
   lv.dots.forEach(function (d) { h += '<circle cx="' + (ox + d[1] % lv.cols + .5) + '" cy="' + (oy + Math.floor(d[1] / lv.cols) + .5) + '" r=".32" fill="' + PALETTE[d[0] % 13] + '"/>'; });
   var svg = document.getElementById('board'); svg.setAttribute('viewBox', '-0.1 -0.1 ' + (S + .2) + ' ' + (S + .2)); svg.innerHTML = h;
   // open the app if it's installed, otherwise go to the Play Store
-  var android = /Android/i.test(navigator.userAgent);
   var intent = 'intent://level?c=' + code + '#Intent;scheme=joinly;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
   var open = document.getElementById('open');
   open.href = android ? intent : play;
