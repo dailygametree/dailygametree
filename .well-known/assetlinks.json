@@ -1,21 +1,10 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.dailygametree.joinly",
-    "sha256_cert_fingerprints": [
-      "3D:87:7B:DB:F2:2F:FC:51:DF:08:6B:02:25:F2:21:CE:69:F8:B5:FE:38:49:06:83:4A:DF:7A:D2:31:EC:8D:67",
-      "F9:82:88:70:89:F6:78:37:E8:BD:97:23:ED:7A:42:F5:AD:BE:E2:25:5A:F8:B4:F3:3A:71:AC:97:1B:CC:35:49"
-    ]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dailygametree.puzzlepainter",
+      "sha256_cert_fingerprints": ["16:64:38:6B:CD:35:36:E7:3D:76:29:46:51:CB:FD:24:EE:3E:71:E7:7B:66:A1:8A:47:3E:4F:8C:77:6C:85:F1"]
+    }
   }
-},
-{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.dailygametree.puzzlepainter",
-    "sha256_cert_fingerprints": [
-      "PASTE_PUZZLE_PAINTER_APP_SIGNING_KEY_SHA256_HERE"
-    ]
-  }
-}]
+]
