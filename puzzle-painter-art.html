@@ -53,6 +53,14 @@ code{display:block;background:#f1edf9;border-radius:10px;padding:9px;word-break:
   $('code').textContent = p; $('get').href = play;
   if (/Android/i.test(navigator.userAgent)) {
     $('open').hidden = false;
+    // Phones set up for it open the app before this page loads (assetlinks.json). Otherwise go straight on from
+    // here: to the app if it's installed, else to Google Play. Once only, so Back doesn't trap anyone in a loop.
+    var seen = 'pp-sent-' + p, sent = false; try { sent = sessionStorage.getItem(seen); sessionStorage.setItem(seen, '1'); } catch (e) {}
+    if (!sent) {
+      setTimeout(function () { location.href = $('open').href; }, 50);
+      var late = setTimeout(function () { if (!document.hidden) location.href = play; }, 2500); // browsers that can't open apps
+      var stop = function () { clearTimeout(late); }; addEventListener('pagehide', stop); addEventListener('blur', stop); document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+    }
     $('open').href = 'intent://art?p=' + p + '#Intent;scheme=puzzlepainter;package=' + app + ';S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
   }
   $('copy').onclick = function () { navigator.clipboard.writeText(p).then(function () { $('copy').textContent = 'Copied!'; }); };
