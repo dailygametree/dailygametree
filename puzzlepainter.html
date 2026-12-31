@@ -67,5 +67,20 @@ footer .tm{font-size:14px}
   <a href="puzzle-painter-privacy.html">Privacy policy</a> · © Daily Game Tree
   <div class="tm">Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
+<script>
+// Send visitors straight to the Play Store. On Android, open the Play Store app (market://), and fall back to the
+// Play website if that doesn't work, for example in some in-app browsers. Everyone else goes to the Play website.
+// If none of that works, this page stays up with its button.
+(function(){
+  var id='com.dailygametree.puzzlepainter', ref='&referrer=utm_source%3Dwebsite';
+  var web='https://play.google.com/store/apps/details?id='+id+ref;
+  if(/android/i.test(navigator.userAgent)){
+    location.href='market://details?id='+id+ref;
+    setTimeout(function(){ if(!document.hidden) location.replace(web); },1200);
+  } else {
+    location.replace(web);
+  }
+})();
+</script>
 </body>
 </html>
